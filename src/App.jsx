@@ -136,20 +136,25 @@ function App() {
     const monthEnd = isoDate(new Date(now.getFullYear(), now.getMonth() + 1, 0));
     const yearStart = now.getFullYear() + "-01-01";
     const yearEnd = now.getFullYear() + "-12-31";
-    const inPeriod = (date, mode) => mode === "month" ? date >= monthStart && date <= monthEnd : date >= yearStart && date <= yearEnd;
+    const yearToDateEnd = isoDate(now);
+    const inPeriod = (date, mode) => mode === "month"
+      ? date >= monthStart && date <= monthEnd
+      : date >= yearStart && date <= yearToDateEnd;
     const revenue = (mode) => activeAppointments
       .filter((item) => item.paid && inPeriod(item.date, mode))
       .reduce((sum, item) => sum + Number(item.amount || 0), 0);
     const expenseTotal = (mode) => expenses.reduce((sum, item) => {
-      const date = item.date;
-      if (mode === "month") {
-        const monthMatches = date >= monthStart && date <= monthEnd;
-        const recurringMatches = item.recurring && date <= monthEnd;
-        return sum + (monthMatches || recurringMatches ? Number(item.amount || 0) : 0);
+      const periodStart = mode === "month" ? monthStart : yearStart;
+      const periodEnd = mode === "month" ? monthEnd : yearToDateEnd;
+      if (!item.recurring) {
+        return sum + (item.date >= periodStart && item.date <= periodEnd ? Number(item.amount || 0) : 0);
       }
-      const yearMatches = date >= yearStart && date <= yearEnd;
-      const recurringMatches = item.recurring && date <= yearEnd;
-      return sum + (yearMatches || recurringMatches ? Number(item.amount || 0) * (item.recurring && date < yearStart ? 12 : 1) : 0);
+      if (item.date > periodEnd) return sum;
+      const recurringStart = item.date > periodStart ? item.date : periodStart;
+      const start = new Date(recurringStart + "T12:00:00");
+      const end = new Date(periodEnd + "T12:00:00");
+      const months = Math.max(0, (end.getFullYear() - start.getFullYear()) * 12 + end.getMonth() - start.getMonth() + 1);
+      return sum + Number(item.amount || 0) * months;
     }, 0);
     return {
       monthIncome: revenue("month"),
