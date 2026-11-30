@@ -2,59 +2,70 @@
 
 ## Runtime
 
-The app is a static single-page application. `npm run dev` serves it via Vite's dev server on `http://localhost:5173/`. `npm run build` produces a deployable `dist/` folder. There is no server process at runtime.
+Donna is a static, mobile-first single-page application built with React 18 and Vite 6. The app runs in the browser; it has no runtime server, API, database, authentication, or cloud sync. `npm run dev` starts Vite at `http://localhost:5173/`, and `npm run build` creates the deployable `dist/` directory.
+
+In production, `src/main.jsx` registers the service worker from `public/sw.js`. The app manifest is `public/manifest.webmanifest`. The Halloween background is loaded from `public/halloween-bg.png` and applied through the `--halloween-background` CSS custom property.
 
 ## Source layout
 
 ```
 src/
-  main.jsx      Entry point. Mounts <App />, registers service worker in PROD.
-  App.jsx       Entire application: state, routing between tabs, all components.
-  styles.css    All styles. No CSS framework.
+  main.jsx      Mounts <App />, sets the background image, registers the production service worker.
+  App.jsx       Application state, bilingual strings, calculations, and all views/components.
+  styles.css    Layout, responsive styling, and the Haunted Desk visual theme.
 public/
-  sw.js         App-shell service worker (caches static assets for offline use).
-  manifest.webmanifest  PWA manifest.
-  donna.svg     App icon.
-index.html      Vite HTML entry.
+  halloween-bg.png       Repeating Halloween background.
+  donna.svg              App icon.
+  sw.js                  App-shell service worker.
+  manifest.webmanifest   PWA manifest.
+index.html               HTML entry point, metadata, and font loading.
+vite.config.js            Vite configuration with the React plugin.
 ```
 
-## State
+All five application views—Home, Appointments, Clients, Expenses, and Stats—are rendered from `App.jsx`. The interface supports English and Greek; dates and euro amounts are formatted with `Intl` using `en-GB` or `el-GR`.
 
-All state lives in `useState` hooks inside `App`. Three arrays are persisted to localStorage on every change via `useEffect`:
+## State and persistence
+
+Application state is held in React state inside `App`. Appointments, clients, expenses, language, and the user's display name are read from and written to browser `localStorage`. Demo records are used as the fallback when the corresponding key is absent.
 
 | Key | Contents |
 |-----|----------|
-| `donna.appointments.v1` | Appointments: id, clientId, clientName, date (ISO), time, service, amount, paid, receiptIssued, status |
-| `donna.clients.v1` | Clients: id, name, phone |
-| `donna.expenses.v1` | Expenses: id, title, amount, date (ISO), recurring |
+| `donna.appointments.v2` | Appointment records: `id`, `clientId`, `clientName`, `date` (ISO date), `time`, `service`, `amount`, `paid`, and `status` (for example, booked, completed, or cancelled). |
+| `donna.clients.v2` | Client records: `id`, `name`, and `phone`. |
+| `donna.expenses.v2` | Expense records: `id`, `title`, `amount`, `date` (ISO date), and `recurring`. |
+| `donna.lang.v1` | Selected interface language (`en` or `el`). |
+| `donna.user.v1` | User's display name for the welcome and greeting screens. |
 
-Demo data is seeded only when a key is absent from localStorage (first load on a fresh browser).
+The app does not synchronize records between browsers or devices. Clearing the browser's site data removes locally stored records.
 
-## Financial calculation logic
+## Financial calculations
 
-- **Income** — sum of `amount` on appointments where `paid === true` and `status !== "cancelled"`, filtered to the selected period.
-- **Recurring expenses** — multiplied by the number of calendar months they overlap with the period (start date to period end, capped at 1 month minimum per overlap).
-- **Balance** — income minus total expenses; labelled "προ φόρων" (pre-tax) throughout the UI.
+- **Income** is the sum of amounts for paid appointments whose status is not cancelled, within the selected month or year-to-date period.
+- **One-off expenses** count when their date falls within the selected period.
+- **Recurring expenses** count once for each calendar month from their start date through the selected period's end.
+- **Balance** is income minus expenses and is presented as pre-tax.
 
-Do not change these calculations without updating this document.
+Keep these rules aligned with the implementation in `src/App.jsx` when changing the calculations.
 
-## Component map
+## Main UI components
 
-All components are defined in `App.jsx`:
+Components are defined in `src/App.jsx`:
 
-- `App` — root; holds all state and renders the active tab.
-- `StatsPanel` — income / expenses / balance tile group; used on home, expenses, and stats tabs.
-- `AppointmentCard` — single appointment row with pay-toggle and cancel button.
-- `CalendarGrid` — monthly grid; dots indicate appointment presence.
-- `ClientDetail` — client profile with visit history.
-- `Modal` — backdrop + sheet used by the appointment and expense forms.
+- `App` — owns application state, navigation, persistence, and renders the active view.
+- `StatsPanel` — income, expenses, and balance summary.
+- `AppointmentCard` — appointment details, paid/unpaid status, and cancellation action.
+- `CalendarGrid` — monthly calendar and appointment indicators.
+- `ClientDetail` — client profile and appointment history.
+- `Modal` — appointment and expense forms.
 
-## What does not exist yet
+## Visual theme
 
-The following are described in product docs but not implemented:
+The Haunted Desk styling is implemented in `src/styles.css`. It uses a dark warm-plum page, a locally bundled tiled Halloween background, plum surfaces, pumpkin-orange actions, ivory appointment and expense cards, and sage/amber paid-status chips. The CSS custom properties in `:root` are the source of truth for the current palette.
 
-- Location field (business vs. client address) on appointments.
-- Materials cost per job.
-- Worker/secretary roles and permission enforcement.
-- Cloud persistence or backend of any kind.
-- Online client-facing booking flow.
+## Not implemented
+
+- Backend, authentication, accounts, or cloud persistence.
+- Online client-facing appointment booking.
+- Worker/secretary roles or permission enforcement.
+- Location fields or materials costs for appointments.
+- Receipt issuance tracking or tax-document generation.
