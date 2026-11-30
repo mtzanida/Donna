@@ -1,9 +1,15 @@
-const CACHE = "donna-shell-v1";
-const APP_SHELL = ["/", "/manifest.webmanifest", "/donna.svg"];
+const CACHE = "donna-shell-v2";
+const BASE_URL = new URL("./", self.location.href);
+const APP_SHELL = [
+  BASE_URL.href,
+  new URL("manifest.webmanifest", BASE_URL).href,
+  new URL("donna.svg", BASE_URL).href,
+];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(APP_SHELL)));
-  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", (event) => {

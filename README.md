@@ -4,6 +4,12 @@
 
 ---
 
+## Live app
+
+Once GitHub Pages is enabled for this repository, the app will be available at [https://mtzanida.github.io/Donna/](https://mtzanida.github.io/Donna/). GitHub Actions builds and publishes the app from `main`.
+
+---
+
 ## Kiroween Costume Contest entry
 
 This project was built with [Kiro](https://kiro.dev) as part of the **Kiroween Costume Contest** — a challenge to give an existing app a Halloween makeover using Kiro's agentic coding features.
