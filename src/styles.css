@@ -65,7 +65,7 @@ input:focus-visible { outline: 3px solid var(--pumpkin); outline-offset: 2px; }
   background-color: var(--bg);
   background-image:
     linear-gradient(rgba(26,16,24,.62), rgba(26,16,24,.62)),
-    url("/halloween-bg.png");
+    var(--halloween-background);
   background-repeat: repeat;
   background-size: 380px 380px;
 }
@@ -715,7 +715,7 @@ h2 { font: 700 17px Manrope, sans-serif; letter-spacing: -.2px; color: var(--tex
     background-color: #0E080E;
     background-image:
       linear-gradient(rgba(14,8,14,.78), rgba(14,8,14,.78)),
-      url("/halloween-bg.png");
+      var(--halloween-background);
     background-repeat: repeat;
     background-size: 380px 380px;
   }
@@ -727,7 +727,7 @@ h2 { font: 700 17px Manrope, sans-serif; letter-spacing: -.2px; color: var(--tex
     /* lighter overlay on desktop so pattern is more visible inside the card */
     background-image:
       linear-gradient(rgba(26,16,24,.55), rgba(26,16,24,.55)),
-      url("/halloween-bg.png");
+      var(--halloween-background);
     background-repeat: repeat;
     background-size: 380px 380px;
     box-shadow: 0 20px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(224,112,32,.08);
@@ -768,7 +768,7 @@ h2 { font: 700 17px Manrope, sans-serif; letter-spacing: -.2px; color: var(--tex
   background-color: var(--bg);
   background-image:
     linear-gradient(rgba(26,16,24,.62), rgba(26,16,24,.62)),
-    url("/halloween-bg.png");
+    var(--halloween-background);
   background-repeat: repeat;
   background-size: 380px 380px;
 }

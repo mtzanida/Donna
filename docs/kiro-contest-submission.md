@@ -2,7 +2,7 @@
 
 **Project:** Donna — Haunted Desk  
 **Repo:** https://github.com/mtzanida/Donna  
-**App:** run locally with `npm install && npm run dev` → http://localhost:5173/  
+**App:** https://mtzanida.github.io/Donna/ (GitHub Pages; available after Pages is enabled in repository settings)  
 **Kiro session log:** [docs/kiro-usage.md](./kiro-usage.md)
 
 ---
