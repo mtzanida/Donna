@@ -14,11 +14,12 @@ import {
   Clock3,
   CreditCard,
   FileCheck2,
+  Ghost,
   LayoutDashboard,
-  Menu,
   Plus,
   Search,
   Settings2,
+  Skull,
   UsersRound,
   Wallet,
   X
@@ -288,9 +289,9 @@ function App() {
               </div>
             ) : (
               <div className="empty-card">
-                <CalendarDays size={24} />
-                <strong>Δεν έχεις ραντεβού σήμερα</strong>
-                <span>Πρόσθεσε ένα νέο ραντεβού στο ημερολόγιο.</span>
+                <Ghost size={24} />
+                <strong>Κανένα ραντεβού σήμερα</strong>
+                <span>Πρόσθεσε ένα νέο ραντεβού στο σκοτεινό ημερολόγιο.</span>
               </div>
             )}
 
@@ -329,7 +330,7 @@ function App() {
             </div>
             {dayAppointments.length ? dayAppointments.map((item) => (
               <AppointmentCard key={item.id} item={item} onTogglePaid={togglePaid} onCancel={cancelAppointment} />
-            )) : <div className="empty-card compact-empty"><CalendarDays size={22} /><strong>Κενή μέρα</strong><span>Δεν υπάρχει καταχωρημένο ραντεβού.</span></div>}
+            )) : <div className="empty-card compact-empty"><Ghost size={22} /><strong>Κενή νύχτα</strong><span>Δεν υπάρχει καταχωρημένο ραντεβού.</span></div>}
           </section>
         )}
 
@@ -353,7 +354,7 @@ function App() {
                       <ChevronRight size={17} />
                     </button>
                   ))}
-                  {!filteredClients.length && <div className="empty-card"><UsersRound size={24} /><strong>Δεν βρέθηκαν πελάτες</strong><span>Πρόσθεσε έναν πελάτη μέσα από νέο ραντεβού.</span></div>}
+                  {!filteredClients.length && <div className="empty-card"><Ghost size={24} /><strong>Δεν βρέθηκαν πελάτες</strong><span>Πρόσθεσε έναν πελάτη μέσα από νέο ραντεβού.</span></div>}
                 </div>
               </>
             )}
@@ -377,7 +378,7 @@ function App() {
                   <button className="tiny-icon-button" onClick={() => setExpenses((current) => current.filter((expense) => expense.id !== item.id))} aria-label={"Διαγραφή " + item.title}><X size={16} /></button>
                 </div>
               ))}
-              {!expenses.length && <div className="empty-card"><Wallet size={24} /><strong>Δεν έχεις έξοδα ακόμη</strong><span>Καταχώρισε τα πάγια ή τα καθημερινά σου έξοδα.</span></div>}
+              {!expenses.length && <div className="empty-card"><Skull size={24} /><strong>Κανένα έξοδο ακόμα</strong><span>Ούτε καλό ούτε κακό — καταχώρισε τα πάγια σου.</span></div>}
             </div>
           </section>
         )}
@@ -470,7 +471,13 @@ function StatsPanel({ period, setPeriod, income, expenses, balance, hideToggle =
 function AppointmentCard({ item, onTogglePaid, onCancel }) {
   return (
     <article className="appointment-card">
-      <div className="appointment-time"><strong>{item.time}</strong><span className={item.paid ? "time-dot paid" : "time-dot"} /></div>
+      <div className="appointment-time">
+        <strong>{item.time}</strong>
+        <span className={item.paid ? "status-badge paid" : "status-badge unpaid"}>
+          {item.paid ? <Check size={9} /> : <Clock3 size={9} />}
+          {item.paid ? "Πληρωμένο" : "Εκκρεμεί"}
+        </span>
+      </div>
       <div className="appointment-info"><strong>{item.clientName}</strong><span>{item.service}</span><small>{money(item.amount)}{item.receiptIssued ? " · Απόδειξη ✓" : ""}</small></div>
       <div className="appointment-actions">
         <button className={item.paid ? "paid-button is-paid" : "paid-button"} onClick={() => onTogglePaid(item.id)} title={item.paid ? "Σήμανση ως απλήρωτο" : "Σήμανση ως πληρωμένο"} aria-label={item.paid ? "Σήμανση ως απλήρωτο" : "Σήμανση ως πληρωμένο"}>

@@ -24,7 +24,7 @@ The MVP covers three areas, all of which are already implemented:
 
 Do not start any of the following without an explicit instruction:
 
-- Halloween or any visual redesign.
+- Further visual redesigns beyond the current Haunted Desk theme.
 - Backend, authentication, or cloud sync.
 - Multi-user roles or permissions enforcement.
 - Online booking from clients.
