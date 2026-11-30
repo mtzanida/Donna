@@ -26,9 +26,9 @@ import {
 
 // ── Storage keys ────────────────────────────────────────────────────────────
 const STORAGE = {
-  appointments: "donna.appointments.v1",
-  clients:      "donna.clients.v1",
-  expenses:     "donna.expenses.v1",
+  appointments: "donna.appointments.v2",
+  clients:      "donna.clients.v2",
+  expenses:     "donna.expenses.v2",
   lang:         "donna.lang.v1",
 };
 
@@ -308,28 +308,28 @@ function monthLabel(value, lang) {
 
 // ── Demo data ───────────────────────────────────────────────────────────────
 const demoClients = [
-  { id: "client-1", name: "Μαρία Κ.",    phone: "690 000 0001" },
-  { id: "client-2", name: "Ελένη Π.",    phone: "690 000 0002" },
-  { id: "client-3", name: "Γιώργος Ν.", phone: "690 000 0003" },
-  { id: "client-4", name: "Κατερίνα Σ.", phone: "690 000 0004" },
+  { id: "client-1", name: "Maria K.",    phone: "690 000 0001" },
+  { id: "client-2", name: "Elena P.",    phone: "690 000 0002" },
+  { id: "client-3", name: "George N.",   phone: "690 000 0003" },
+  { id: "client-4", name: "Kate S.",     phone: "690 000 0004" },
 ];
 
 function demoAppointments() {
   return [
-    { id: "appt-1", clientId: "client-1", clientName: "Μαρία Κ.",    date: shiftDate(0),  time: "10:00", service: "Ρεφλεξολογία", amount: 35, paid: true,  status: "completed" },
-    { id: "appt-2", clientId: "client-2", clientName: "Ελένη Π.",    date: shiftDate(0),  time: "12:30", service: "Ρεφλεξολογία", amount: 35, paid: false, status: "booked"    },
-    { id: "appt-3", clientId: "client-3", clientName: "Γιώργος Ν.", date: shiftDate(0),  time: "16:00", service: "Ρεφλεξολογία", amount: 30, paid: false, status: "booked"    },
-    { id: "appt-4", clientId: "client-1", clientName: "Μαρία Κ.",    date: shiftDate(-4), time: "11:00", service: "Ρεφλεξολογία", amount: 35, paid: true,  status: "completed" },
-    { id: "appt-5", clientId: "client-2", clientName: "Ελένη Π.",    date: shiftDate(-8), time: "17:00", service: "Ρεφλεξολογία", amount: 35, paid: true,  status: "completed" },
-    { id: "appt-6", clientId: "client-4", clientName: "Κατερίνα Σ.", date: shiftDate(1),  time: "09:30", service: "Ρεφλεξολογία", amount: 35, paid: false, status: "booked"    },
+    { id: "appt-1", clientId: "client-1", clientName: "Maria K.",  date: shiftDate(0),  time: "10:00", service: "Reflexology", amount: 35, paid: true,  status: "completed" },
+    { id: "appt-2", clientId: "client-2", clientName: "Elena P.",  date: shiftDate(0),  time: "12:30", service: "Reflexology", amount: 35, paid: false, status: "booked"    },
+    { id: "appt-3", clientId: "client-3", clientName: "George N.", date: shiftDate(0),  time: "16:00", service: "Reflexology", amount: 30, paid: false, status: "booked"    },
+    { id: "appt-4", clientId: "client-1", clientName: "Maria K.",  date: shiftDate(-4), time: "11:00", service: "Reflexology", amount: 35, paid: true,  status: "completed" },
+    { id: "appt-5", clientId: "client-2", clientName: "Elena P.",  date: shiftDate(-8), time: "17:00", service: "Reflexology", amount: 35, paid: true,  status: "completed" },
+    { id: "appt-6", clientId: "client-4", clientName: "Kate S.",   date: shiftDate(1),  time: "09:30", service: "Reflexology", amount: 35, paid: false, status: "booked"    },
   ];
 }
 
 function demoExpenses() {
   return [
-    { id: "expense-1", title: "Ενοίκιο χώρου", amount: 250, date: isoDate(new Date(new Date().getFullYear(), new Date().getMonth(), 1)), recurring: true  },
-    { id: "expense-2", title: "Αναλώσιμα",     amount: 45,  date: shiftDate(-3), recurring: false },
-    { id: "expense-3", title: "Internet",       amount: 25,  date: isoDate(new Date(new Date().getFullYear(), new Date().getMonth(), 1)), recurring: true  },
+    { id: "expense-1", title: "Studio rent",  amount: 250, date: isoDate(new Date(new Date().getFullYear(), new Date().getMonth(), 1)), recurring: true  },
+    { id: "expense-2", title: "Supplies",      amount: 45,  date: shiftDate(-3), recurring: false },
+    { id: "expense-3", title: "Internet",      amount: 25,  date: isoDate(new Date(new Date().getFullYear(), new Date().getMonth(), 1)), recurring: true  },
   ];
 }
 
@@ -509,7 +509,10 @@ function App() {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <div className="brand"><span className="brand-mark">D</span><span>Donna</span></div>
+        <div className="brand">
+          <img src="/donna.png" alt="Donna" className="brand-donna" />
+          <span>Donna</span>
+        </div>
         <div className="topbar-actions">
           <button className="lang-button" onClick={toggleLang} aria-label="Switch language">
             {lang === "en" ? "ΕΛ" : "EN"}
@@ -733,7 +736,10 @@ function App() {
       <nav className="bottom-nav" aria-label="Navigation">
         {tabs.map(({ id, label, icon: Icon }) => (
           <button key={id} className={activeTab === id ? "nav-item active" : "nav-item"} onClick={() => setTab(id)}>
-            <Icon size={20} strokeWidth={activeTab === id ? 2.5 : 2} />
+            <span className="nav-icon-wrap">
+              <Icon size={20} strokeWidth={activeTab === id ? 2.5 : 2} className="nav-icon-normal" />
+              <img src="/ghost.png" alt="" aria-hidden="true" className="nav-icon-ghost" />
+            </span>
             <span>{label}</span>
           </button>
         ))}
@@ -750,7 +756,7 @@ function App() {
               <label>{s.date}<input name="date" type="date" defaultValue={selectedDate || today} required /></label>
               <label>{s.time}<input name="time" type="time" defaultValue="10:00" required /></label>
             </div>
-            <label>{s.service}<input name="service" defaultValue={lang === "el" ? "Ρεφλεξολογία" : "Reflexology"} /></label>
+            <label>{s.service}<input name="service" defaultValue="Reflexology" /></label>
             <label>{s.amount}<input name="amount" type="number" min="0" step="0.01" defaultValue="35" required /></label>
             <div className="check-row">
               <label><input name="paid" type="checkbox" /> {s.paidCheckbox}</label>

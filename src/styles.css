@@ -56,13 +56,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   color: var(--text);
-  /* Halloween pattern tile darkened by a solid colour overlay */
   background-color: var(--bg);
-  background-image:
-    linear-gradient(rgba(26,16,24,.88), rgba(26,16,24,.88)),
-    url("/halloween-bg.png");
-  background-repeat: repeat;
-  background-size: 420px 420px;
 }
 
 button, input { font: inherit; }
@@ -75,8 +69,14 @@ input:focus-visible { outline: 3px solid var(--pumpkin); outline-offset: 2px; }
   min-height: 100vh;
   max-width: 720px;
   margin: 0 auto;
-  background: transparent;
   padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  /* Halloween pattern: image tiled, darkened to 62% so motifs are clearly visible */
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(26,16,24,.62), rgba(26,16,24,.62)),
+    url("/halloween-bg.png");
+  background-repeat: repeat;
+  background-size: 380px 380px;
 }
 
 /* ── Top bar ────────────────────────────────────────────────────────────── */
@@ -95,23 +95,20 @@ input:focus-visible { outline: 3px solid var(--pumpkin); outline-offset: 2px; }
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   font: 800 20px Manrope, sans-serif;
   letter-spacing: -.5px;
   color: #fff;
 }
-/* Jack-o-lantern glow on the brand mark */
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 31px;
-  height: 31px;
-  border-radius: 11px;
-  background: var(--pumpkin);
-  color: #fff;
-  font-size: 17px;
-  box-shadow: 0 0 10px 2px var(--pumpkin-glow);
+.brand-donna {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 2px 6px rgba(224,112,32,.4));
 }
+/* Keep the D pill for any fallback but hide it now */
+.brand-mark { display: none; }
 .topbar-actions {
   display: flex;
   align-items: center;
@@ -368,6 +365,52 @@ h2 { font: 700 17px Manrope, sans-serif; letter-spacing: -.2px; color: var(--tex
 }
 .nav-item.active { color: var(--pumpkin); }
 .nav-item.active svg { filter: drop-shadow(0 0 4px var(--pumpkin-glow)); }
+
+/* Ghost hover effect */
+.nav-icon-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}
+.nav-icon-normal {
+  transition: opacity .1s ease, transform .1s ease;
+}
+.nav-icon-ghost {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px) scale(.7);
+}
+
+/* On hover: hide the normal icon, play ghost in then out */
+.nav-item:hover .nav-icon-normal {
+  animation: icon-hide-show .7s ease forwards;
+}
+.nav-item:hover .nav-icon-ghost {
+  animation: ghost-pop .7s ease forwards;
+}
+
+@keyframes icon-hide-show {
+  0%   { opacity: 1;  transform: scale(1);   }
+  10%  { opacity: 0;  transform: scale(.6);  }
+  85%  { opacity: 0;  transform: scale(.6);  }
+  100% { opacity: 1;  transform: scale(1);   }
+}
+
+@keyframes ghost-pop {
+  0%   { opacity: 0;  transform: translateY(8px)  scale(.5);   }
+  25%  { opacity: 1;  transform: translateY(-4px) scale(1.15); }
+  50%  { opacity: 1;  transform: translateY(0px)  scale(1);    }
+  70%  { opacity: 1;  transform: translateY(-2px) scale(1.05); }
+  90%  { opacity: 0;  transform: translateY(-10px) scale(.8);  }
+  100% { opacity: 0;  transform: translateY(-10px) scale(.8);  }
+}
 
 /* ── Client lists ───────────────────────────────────────────────────────── */
 .client-mini-list, .client-list, .history-list {
@@ -680,18 +723,22 @@ h2 { font: 700 17px Manrope, sans-serif; letter-spacing: -.2px; color: var(--tex
     padding: 24px 0;
     background-color: #0E080E;
     background-image:
-      linear-gradient(rgba(14,8,14,.90), rgba(14,8,14,.90)),
+      linear-gradient(rgba(14,8,14,.78), rgba(14,8,14,.78)),
       url("/halloween-bg.png");
     background-repeat: repeat;
-    background-size: 420px 420px;
+    background-size: 380px 380px;
   }
   .app-shell {
     min-height: calc(100vh - 48px);
     border: 1px solid var(--plum-border);
     border-radius: 26px;
     overflow: hidden;
-    background: rgba(26,16,24,.72);
-    backdrop-filter: blur(2px);
+    /* lighter overlay on desktop so pattern is more visible inside the card */
+    background-image:
+      linear-gradient(rgba(26,16,24,.55), rgba(26,16,24,.55)),
+      url("/halloween-bg.png");
+    background-repeat: repeat;
+    background-size: 380px 380px;
     box-shadow: 0 20px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(224,112,32,.08);
     padding-bottom: 0;
   }
