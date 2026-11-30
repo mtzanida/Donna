@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "No new dependencies guard",
+      "trigger": "PostFileSave",
+      "description": "When package.json is saved, warns if any package outside the locked stack (react, react-dom, lucide-react, vite, @vitejs/plugin-react) has been added.",
+      "matcher": "package\\.json$",
+      "action": {
+        "type": "command",
+        "command": "cd /Users/mariatzanidaki/Git/Donna && node -e \"\nconst pkg = JSON.parse(require('fs').readFileSync('package.json','utf8'));\nconst allowed = new Set(['react','react-dom','lucide-react','vite','@vitejs/plugin-react']);\nconst all = [...Object.keys(pkg.dependencies||{}), ...Object.keys(pkg.devDependencies||{})];\nconst extra = all.filter(d => !allowed.has(d));\nif (extra.length) { console.error('NEW DEPENDENCY DETECTED: ' + extra.join(', ') + ' — the steering file locks the stack to React, Vite and lucide-react. Confirm this addition is intentional.'); } else { console.log('Dependencies OK — no additions outside the locked stack.'); }\n\"",
+        "timeout": 10
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Spec consistency reminder",
+      "trigger": "PostFileSave",
+      "description": "When any spec file is edited, reminds Kiro that all three spec files must stay consistent — a change in requirements should be reflected in design and tasks, and completed tasks should be marked done.",
+      "matcher": "\\.kiro/specs/.*\\.md$",
+      "action": {
+        "type": "agent",
+        "prompt": "A spec file was just edited. Check that requirements.md, design.md and tasks.md under .kiro/specs/haunted-desk/ remain consistent with each other: any new or changed requirement should be reflected in the design decisions, and any completed or added task should match the requirements. If a task is finished, note it as completed in tasks.md."
+      }
+    }
+  ]
+}
