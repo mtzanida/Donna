@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Session log update reminder",
+      "trigger": "Stop",
+      "description": "At the end of every session, reminds Kiro to update the kiro-usage.md log with what was done, what checks ran, and what manual steps are still pending.",
+      "action": {
+        "type": "agent",
+        "prompt": "Before ending this session: update docs/kiro-usage.md with a new session entry. Include: what was asked, what files were changed and why, which checks ran (npm run build, grep verifications, etc.) and their results, and any manual steps the user still needs to perform. Keep it factual and brief. This log is part of the Kiroween contest submission."
+      }
+    }
+  ]
+}

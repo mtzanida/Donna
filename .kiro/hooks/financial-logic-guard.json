@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Financial logic guard",
+      "trigger": "PostFileSave",
+      "description": "After App.jsx is saved, scans for the three financial calculation patterns (paid filter for income, month multiplier for recurring expenses, balance derivation). Warns if any are missing.",
+      "matcher": "src/App\\.jsx$",
+      "action": {
+        "type": "command",
+        "command": "cd /Users/mariatzanidaki/Git/Donna && node -e \"\nconst src = require('fs').readFileSync('src/App.jsx','utf8');\nconst checks = [\n  { name: 'income calc (paid filter)', pattern: /\\.filter\\(.*item.*\\.paid/ },\n  { name: 'recurring expense month multiply', pattern: /months.*item\\.amount|item\\.amount.*months/ },\n  { name: 'balance = income - expenses', pattern: /shownIncome.*shownExpenses|shownBalance/ },\n];\nconst failed = checks.filter(c => !c.pattern.test(src));\nif (failed.length) {\n  console.error('FINANCIAL LOGIC WARNING: these patterns not found: ' + failed.map(c=>c.name).join(', ') + '. Verify the calculations are intact.');\n} else {\n  console.log('Financial logic OK — all 3 calculation patterns present.');\n}\n\"",
+        "timeout": 10
+      }
+    }
+  ]
+}

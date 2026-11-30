@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Build check on source save",
+      "trigger": "PostFileSave",
+      "description": "Runs npm run build whenever a source file is saved and reports any errors back to Kiro so they get fixed immediately",
+      "matcher": "src/.*\\.(jsx|js|css)$",
+      "action": {
+        "type": "command",
+        "command": "cd /Users/mariatzanidaki/Git/Donna && npm run build 2>&1 | tail -8",
+        "timeout": 60
+      }
+    }
+  ]
+}

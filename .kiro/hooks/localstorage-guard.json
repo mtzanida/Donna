@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "localStorage key guard",
+      "trigger": "PostFileSave",
+      "description": "After App.jsx is saved, checks that the three storage key names are unchanged. A rename silently deletes all user data.",
+      "matcher": "src/App\\.jsx$",
+      "action": {
+        "type": "command",
+        "command": "cd /Users/mariatzanidaki/Git/Donna && node -e \"\nconst src = require('fs').readFileSync('src/App.jsx','utf8');\nconst required = ['donna.appointments.v2','donna.clients.v2','donna.expenses.v2','donna.lang.v1'];\nconst missing = required.filter(k => !src.includes(k));\nif (missing.length) { console.error('STORAGE KEY CHANGE DETECTED: ' + missing.join(', ') + ' — renaming localStorage keys deletes all user data. Revert or migrate.'); process.exit(0); } else { console.log('localStorage keys OK'); }\n\"",
+        "timeout": 10
+      }
+    }
+  ]
+}
