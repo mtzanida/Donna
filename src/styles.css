@@ -1,12 +1,3 @@
-/* ═══════════════════════════════════════════════════════════════════════════
-   Haunted Desk — Halloween skin built on the Donna repo palette
-   Base: deep plum-purple #3C293B (sidebar from donna-overview.svg)
-         warm ivory #FAF8F6 (page bg from every mockup)
-         pumpkin orange #E07020 (accent, deepened from #D97E69 terracotta)
-         sage green → kept for paid status only
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-/* ── Tokens ─────────────────────────────────────────────────────────────── */
 :root {
   font-family: "DM Sans", sans-serif;
   font-synthesis: none;
