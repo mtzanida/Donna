@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Steering reminder on session start",
+      "trigger": "SessionStart",
+      "description": "Reminds Kiro to read steering files at the start of every session so it never works against the project rules",
+      "action": {
+        "type": "agent",
+        "prompt": "Before doing any work on this project: read .kiro/steering/project.md and .kiro/steering/architecture.md. Follow the MVP scope, stack constraints, and working rules defined there. Do not add backend, authentication, new dependencies, or features outside the stated MVP without explicit instruction."
+      }
+    }
+  ]
+}
