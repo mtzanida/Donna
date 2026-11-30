@@ -1,31 +1,22 @@
 # Donna
 
-**Donna — Your business, in order.**
+**Your business, in order.** A mobile-first appointment and business tracker for independent professionals, built with React and Vite.
 
-A mobile-first appointment and business tracker for independent professionals.
+**Status:** Browser-local prototype with fictional initial data. Records stay in the current browser and do not sync between users or devices.
 
-## First version
+## Architecture
 
-- Appointment calendar with month navigation and daily agenda
-- Client list with appointment history and payment totals
-- Appointment entry with price, paid status, and receipt-recorded checkbox
-- One-off and recurring monthly expenses
-- Month and year income, expenses, and balance summary
-- Installable mobile web app (PWA shell)
-
-No health notes or medical history fields are included.
-
-## Run locally
-
-```bash
-npm install
-npm run dev
+```mermaid
+flowchart TD
+  Professional["Independent professional"] --> UI["React appointment and client screens"]
+  UI --> Finance["Income, expenses and monthly summaries"]
+  UI --> Storage["Browser localStorage"]
+  Finance --> Storage
+  Vite["Vite production build"] --> Browser["Static web app"]
+  Browser --> UI
+  Browser --> Cache["Service worker app-shell cache"]
 ```
 
-## Data storage in this prototype
+## Start here
 
-This first version stores records in the current browser's local storage. It is useful for trying the workflow with sample data, but records do not sync between devices or users and are not backed up to a server. Do not use it as a multi-device production system yet.
-
-The AWS-backed version can follow once the core workflow is agreed. The current app does not issue receipts or transmit tax documents to myDATA. The receipt checkbox is only an internal record.
-
-The initial browser data is fictional demo content.
+Run `npm install` followed by `npm run dev`; use `npm run build` for a production bundle. [src/App.jsx](src/App.jsx) contains appointment, client, payment and expense flows. The receipt checkbox is an internal record; the app does not issue receipts or submit tax documents. Product plans are in [docs/product-overview.md](docs/product-overview.md).
