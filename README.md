@@ -37,7 +37,7 @@ The background image is included in the repository; the app does not load it fro
 
 Kiro was used to inspect the existing app, create project steering and architecture notes, and structure the Halloween redesign as a spec with requirements, design decisions, and ordered implementation tasks. Kiro then worked through the planned app changes. The repository also includes hooks for build feedback and checks or reminders related to financial logic, localStorage keys, dependencies, and documentation.
 
-The full session record is in [`docs/kiro-usage.md`](docs/kiro-usage.md).
+The submission write-up answers the Kiroween Kiro-usage prompts in [`docs/kiro-contest-submission.md`](docs/kiro-contest-submission.md). The detailed session record is in [`docs/kiro-usage.md`](docs/kiro-usage.md).
 
 ## What the app does
 
@@ -116,9 +116,8 @@ public/
 backgrounds/
   image.png         Background source asset
 docs/
-  product-overview.md
-  product-swot-and-functionality-flows.md
-  kiro-usage.md     Kiro session record
+  kiro-contest-submission.md  Kiro usage write-up for the contest
+  kiro-usage.md               Kiro session record
   images/           UI mockups used as design references
 .kiro/
   hooks/            Build checks and development guardrails
