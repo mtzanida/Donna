@@ -530,7 +530,7 @@ function App() {
     <div className="app-shell">
       <header className="topbar">
         <div className="brand">
-          <img src="/donna.png" alt="Donna" className="brand-donna" />
+          <img src={`${import.meta.env.BASE_URL}donna.png`} alt="Donna" className="brand-donna" />
           <span>Donna</span>
         </div>
         <div className="topbar-actions">
@@ -758,7 +758,7 @@ function App() {
           <button key={id} className={activeTab === id ? "nav-item active" : "nav-item"} onClick={() => setTab(id)}>
             <span className="nav-icon-wrap">
               <Icon size={20} strokeWidth={activeTab === id ? 2.5 : 2} className="nav-icon-normal" />
-              <img src="/ghost.png" alt="" aria-hidden="true" className="nav-icon-ghost" />
+              <img src={`${import.meta.env.BASE_URL}ghost.png`} alt="" aria-hidden="true" className="nav-icon-ghost" />
             </span>
             <span>{label}</span>
           </button>
@@ -977,7 +977,7 @@ function WelcomeScreen({ lang, s, onName, toggleLang }) {
         </button>
       </div>
       <div className="welcome-card">
-        <img src="/donna.png" alt="Donna" className="welcome-donna" />
+        <img src={`${import.meta.env.BASE_URL}donna.png`} alt="Donna" className="welcome-donna" />
         <h1 className="welcome-title">{s.welcomeTitle}</h1>
         <p className="welcome-sub">{s.welcomeSub}</p>
         <form className="welcome-form" onSubmit={handleSubmit}>
