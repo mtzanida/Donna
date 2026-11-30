@@ -30,6 +30,7 @@ const STORAGE = {
   clients:      "donna.clients.v2",
   expenses:     "donna.expenses.v2",
   lang:         "donna.lang.v1",
+  user:         "donna.user.v1",
 };
 
 // ── Strings ─────────────────────────────────────────────────────────────────
@@ -38,8 +39,14 @@ const STRINGS = {
     // top bar
     settings: "Settings",
     // greeting
-    greeting: "Good morning, Thodoris",
+    greeting: (name) => `Good morning, ${name}!`,
     tagline: "Your business, in order.",
+    // welcome screen
+    welcomeTitle: "Welcome to Donna 🎃",
+    welcomeSub: "What's your name?",
+    welcomePlaceholder: "Enter your name…",
+    welcomeButton: "Let's go!",
+    welcomeNameRequired: "Please enter your name to continue.",
     // tabs
     tabHome:     "Home",
     tabCalendar: "Appointments",
@@ -148,8 +155,14 @@ const STRINGS = {
   },
   el: {
     settings: "Ρυθμίσεις",
-    greeting: "Καλημέρα, Θοδωρή",
+    greeting: (name) => `Καλημέρα, ${name}!`,
     tagline: "Η δουλειά σου, σε τάξη.",
+    // welcome screen
+    welcomeTitle: "Καλώς ήρθες στη Donna 🎃",
+    welcomeSub: "Πώς σε λένε;",
+    welcomePlaceholder: "Γράψε το όνομά σου…",
+    welcomeButton: "Πάμε!",
+    welcomeNameRequired: "Γράψε το όνομά σου για να συνεχίσεις.",
     tabHome:     "Αρχική",
     tabCalendar: "Ραντεβού",
     tabClients:  "Πελάτες",
@@ -340,6 +353,8 @@ function App() {
   const [lang, setLang] = useState(() => readStore(STORAGE.lang, "en"));
   const s = STRINGS[lang];
 
+  const [userName, setUserName] = useState(() => readStore(STORAGE.user, ""));
+
   const [appointments, setAppointments] = useState(() => readStore(STORAGE.appointments, demoAppointments()));
   const [clients,      setClients]      = useState(() => readStore(STORAGE.clients,      demoClients));
   const [expenses,     setExpenses]     = useState(() => readStore(STORAGE.expenses,     demoExpenses()));
@@ -356,6 +371,7 @@ function App() {
   useEffect(() => localStorage.setItem(STORAGE.clients,      JSON.stringify(clients)),      [clients]);
   useEffect(() => localStorage.setItem(STORAGE.expenses,     JSON.stringify(expenses)),     [expenses]);
   useEffect(() => localStorage.setItem(STORAGE.lang,         JSON.stringify(lang)),         [lang]);
+  useEffect(() => localStorage.setItem(STORAGE.user,         JSON.stringify(userName)),     [userName]);
 
   function toggleLang() {
     setLang((l) => (l === "en" ? "el" : "en"));
@@ -506,6 +522,10 @@ function App() {
   ];
 
   // ── Render ─────────────────────────────────────────────────────────────────
+  if (!userName) {
+    return <WelcomeScreen lang={lang} s={s} onName={(name) => setUserName(name)} toggleLang={toggleLang} />;
+  }
+
   return (
     <div className="app-shell">
       <header className="topbar">
@@ -529,7 +549,7 @@ function App() {
             <div className="greeting-row">
               <div>
                 <p className="eyebrow">{longDate(today, lang)}</p>
-                <h1>{s.greeting}</h1>
+                <h1>{s.greeting(userName)}</h1>
                 <p className="subheading">{s.tagline}</p>
               </div>
               <button className="primary-round" onClick={() => setShowAppointmentForm(true)} aria-label={s.newAppointment}>
@@ -933,6 +953,47 @@ function Modal({ title, onClose, closeLabel, children }) {
         </div>
         {children}
       </section>
+    </div>
+  );
+}
+
+// ── WelcomeScreen ─────────────────────────────────────────────────────────────
+function WelcomeScreen({ lang, s, onName, toggleLang }) {
+  const [value, setValue] = useState("");
+  const [error, setError] = useState(false);
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const trimmed = value.trim();
+    if (!trimmed) { setError(true); return; }
+    onName(trimmed);
+  }
+
+  return (
+    <div className="welcome-shell">
+      <div className="welcome-lang">
+        <button className="lang-button" onClick={toggleLang} aria-label="Switch language">
+          {lang === "en" ? "ΕΛ" : "EN"}
+        </button>
+      </div>
+      <div className="welcome-card">
+        <img src="/donna.png" alt="Donna" className="welcome-donna" />
+        <h1 className="welcome-title">{s.welcomeTitle}</h1>
+        <p className="welcome-sub">{s.welcomeSub}</p>
+        <form className="welcome-form" onSubmit={handleSubmit}>
+          <input
+            className="welcome-input"
+            type="text"
+            placeholder={s.welcomePlaceholder}
+            value={value}
+            onChange={(e) => { setValue(e.target.value); setError(false); }}
+            autoFocus
+            autoComplete="off"
+          />
+          {error && <p className="welcome-error">{s.welcomeNameRequired}</p>}
+          <button className="welcome-button" type="submit">{s.welcomeButton}</button>
+        </form>
+      </div>
     </div>
   );
 }
