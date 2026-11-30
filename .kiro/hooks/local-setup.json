@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Local setup check and install",
+      "trigger": "SessionStart",
+      "description": "Runs at session start: checks Node, npm and git are present, installs npm dependencies if node_modules is missing or package.json changed, and prints a ready confirmation so Kiro knows the environment is set up before doing any work.",
+      "action": {
+        "type": "command",
+        "command": "cd /Users/mariatzanidaki/Git/Donna && echo '=== Donna local setup check ===' && echo '' && echo '-- Node.js --' && node --version 2>/dev/null || { echo 'ERROR: Node.js not found. Install from https://nodejs.org (v18 or later)'; exit 0; } && echo '-- npm --' && npm --version 2>/dev/null || { echo 'ERROR: npm not found. It ships with Node.js.'; exit 0; } && echo '-- git --' && git --version 2>/dev/null || echo 'WARNING: git not found. Install from https://git-scm.com' && echo '' && echo '-- Dependencies --' && if [ ! -d node_modules ]; then echo 'node_modules missing — running npm install...' && npm install && echo 'npm install complete.'; elif [ package.json -nt node_modules ]; then echo 'package.json newer than node_modules — running npm install...' && npm install && echo 'npm install complete.'; else echo 'node_modules up to date — skipping install.'; fi && echo '' && echo '=== Ready. Run: npm run dev ==='",
+        "timeout": 120
+      }
+    }
+  ]
+}
