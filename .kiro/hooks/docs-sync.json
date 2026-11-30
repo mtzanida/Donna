@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Docs sync on code change",
+      "trigger": "PostFileSave",
+      "description": "After any source, config or public asset file is saved, checks whether README.md or docs/kiro-usage.md need updating to reflect the change.",
+      "matcher": "src/.*|public/.*|vite\\.config\\.js|package\\.json|index\\.html",
+      "action": {
+        "type": "agent",
+        "prompt": "A project file was just saved. Quickly check whether the change affects anything documented in README.md or docs/kiro-usage.md:\n\n- If a new feature, UI change, or behaviour was added or removed, update the relevant section of README.md (What the app does, Project structure, Stack table).\n- If a new asset was added to public/, make sure it appears in the project structure section of README.md.\n- Add a brief entry to docs/kiro-usage.md under the current session describing what changed and why.\n- If nothing in the docs needs updating, do nothing.\n\nOnly edit docs that are genuinely out of date. Do not rewrite sections that are still accurate."
+      }
+    }
+  ]
+}
