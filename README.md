@@ -1,177 +1,131 @@
 # 🎃 Donna — Haunted Desk
 
-**Your business, in order.** A mobile-first appointment and business tracker for independent professionals — dressed up for Halloween and submitted to the **Kiroween Costume Contest**.
-
----
+**Your business, in order.** Donna is a mobile-first appointment and business tracker for independent professionals, with a Halloween-inspired interface created for the **Kiroween Costume Contest**.
 
 ## Live app
 
 Once GitHub Pages is enabled for this repository, the app will be available at [https://mtzanida.github.io/Donna/](https://mtzanida.github.io/Donna/). GitHub Actions builds and publishes the app from `main`.
 
----
-
 ## Kiroween Costume Contest entry
 
-This project was built with [Kiro](https://kiro.dev) as part of the **Kiroween Costume Contest** — a challenge to give an existing app a Halloween makeover using Kiro's agentic coding features.
+This project was built with [Kiro](https://kiro.dev) for the Kiroween Costume Contest. The app combines a practical appointment and expense tracker with a Halloween-themed visual design.
 
-### What Donna normally is
+### What Donna does
 
-Donna is a solo-professional business tool. An independent practitioner — a reflexologist, a plumber, a hairdresser — opens it on their phone, books appointments, marks them paid, logs expenses, and reads a monthly income-minus-expenses summary. Everything runs in the browser; records live in `localStorage` with no backend, no login, and no cloud sync.
+Independent professionals can use Donna to organize appointments, track payments, record one-off or recurring expenses, and review a monthly or year-to-date income and expense summary. The app also includes a searchable client list and client appointment history.
 
-### What the Haunted Desk theme adds
+Donna runs in the browser. Its data is saved in that browser's `localStorage`; there is no backend, login, or cloud sync in this MVP.
 
-The Kiroween submission keeps every feature intact and layers a Halloween skin on top:
+### Haunted Desk visual theme
 
-| Element | Treatment |
+The current interface uses a dark, warm-plum palette and a locally bundled, repeating Halloween pattern. The design keeps appointment and expense details readable on warm ivory cards.
+
+| Element | Current treatment |
 |---|---|
-| Page background | Tiled ghost-and-pumpkin pattern (`backgrounds/image.png`) darkened by a semi-transparent overlay |
-| App shell | Deep plum-purple (`#3C293B`) lifted directly from the Donna product mockups in `docs/images/` |
-| Primary actions | Pumpkin orange (`#E07020`) with a candlelight glow shadow |
-| Brand mark | Orange jack-o-lantern glow on the "D" pill |
-| Appointment cards | Warm ivory cards so amounts and names stay legible against the dark shell |
-| Paid status | Sage-green chip (👻 readable, not colour-only) |
-| Pending status | Warm amber chip (readable, not colour-only) |
-| Empty states | `Ghost` icon on appointment screens, `Skull` icon on the expenses screen |
-| Calendar | Pumpkin-orange selected cell with an orange dot-glow for days with appointments |
-| Navigation | Active tab glows orange; inactive tabs are dim plum |
+| Page background | Dark warm plum (`#1A1018`) with the tiled `public/halloween-bg.png` image and a dark overlay |
+| Top bar and navigation | Deep plum (`#3C293B`), with plum highlights and borders |
+| Primary actions | Pumpkin orange (`#E07020`) with an orange-tinted shadow |
+| Appointment and expense cards | Warm ivory (`#F5EFE6`) with dark text |
+| Paid status | Sage-green chip with a readable status label |
+| Pending status | Amber chip with a readable status label |
+| Calendar | Orange selected/today accents and appointment indicators |
+| Empty states | Thematic Lucide icons, including Ghost and Skull |
+
+The background image is included in the repository; the app does not load it from an external image service.
 
 ### How Kiro was used
 
-The entire Haunted Desk theme was designed and implemented in a single Kiro session:
+Kiro was used to inspect the existing app, create project steering and architecture notes, and structure the Halloween redesign as a spec with requirements, design decisions, and ordered implementation tasks. Kiro then worked through the planned app changes. The repository also includes hooks for build feedback and checks or reminders related to financial logic, localStorage keys, dependencies, and documentation.
 
-1. Kiro read the existing code, steering files, and all SVG mockups in `docs/images/` before writing a line.
-2. It produced a spec under `.kiro/specs/haunted-desk/` (requirements, design decisions, and ordered tasks) and then implemented each task.
-3. Along the way it also fixed the missing `vite.config.js` that caused a white-screen bug, removed a render-blocking Google Fonts `@import`, added a `.gitignore`, wrote project steering files, and added bilingual English/Greek support with a one-click language toggle.
-4. All work was reviewed and directed by the human; Kiro made no unilateral decisions about scope.
-
-The full session log is in [`docs/kiro-usage.md`](docs/kiro-usage.md).
-
----
+The submission write-up answers the Kiroween Kiro-usage prompts in [`docs/kiro-contest-submission.md`](docs/kiro-contest-submission.md). The detailed session record is in [`docs/kiro-usage.md`](docs/kiro-usage.md).
 
 ## What the app does
 
-Five tabs, all functional:
-
 | Tab | What it does |
 |---|---|
-| **Home** | Today's appointments at a glance, monthly income/expense summary, three most recent clients |
-| **Appointments** | Monthly calendar grid + day agenda; add, view and cancel appointments; mark paid or unpaid |
-| **Clients** | Searchable client list; tap a client to see their full appointment history and total paid |
-| **Expenses** | Log one-off or recurring expenses; recurring entries count toward every month they are active |
-| **Stats** | Paid appointment count, client count, average payment, and a pre-tax balance note |
+| **Home** | Shows today's appointments, a monthly summary, and recent clients |
+| **Appointments** | Shows a monthly calendar and day agenda; add, view, cancel, and mark appointments paid or unpaid |
+| **Clients** | Search clients and view their appointment history and payments |
+| **Expenses** | Add and delete one-off or recurring expenses |
+| **Stats** | Shows paid appointment count, client count, average payment, and a pre-tax balance note |
 
-### Financial logic (unchanged from the original)
+### Financial calculations
 
-- **Income** — sum of `amount` on paid, non-cancelled appointments in the selected period.
-- **Recurring expenses** — multiplied across every calendar month they overlap.
-- **Balance** — income minus total expenses, labelled pre-tax throughout.
+- **Income** sums paid, non-cancelled appointments in the selected month or year-to-date period.
+- **One-off expenses** count when their date falls within the selected period.
+- **Recurring expenses** count once for each calendar month from their start date through the selected period's end.
+- **Balance** is income minus recorded expenses and is shown before taxes and contributions.
 
-### Language toggle
+### Language and data
 
-A small **EN / ΕΛ** button in the top bar switches the entire interface between English and Greek. Date and currency formatting follow the selected locale (`en-GB` / `el-GR`). The choice persists after refresh.
+The interface can be switched between English and Greek. Dates and euro amounts use the selected locale (`en-GB` or `el-GR`), and the language choice persists after refresh.
 
-### Data
-
-All data lives in `localStorage` under three keys:
+App data is stored locally in the browser:
 
 | Key | Contents |
 |---|---|
-| `donna.appointments.v1` | Appointments |
-| `donna.clients.v1` | Clients |
-| `donna.expenses.v1` | Expenses |
+| `donna.appointments.v2` | Appointment records |
+| `donna.clients.v2` | Client records |
+| `donna.expenses.v2` | Expense records |
+| `donna.lang.v1` | Selected language |
+| `donna.user.v1` | User's display name |
 
-Demo data (four Greek-named clients, six appointments spanning a few days, three expenses) is seeded automatically on first load in a fresh browser. It does not overwrite existing records.
+Demo records are used when the corresponding data key is missing. They do not sync across browsers or devices.
 
----
-
-## Running locally — instructions for judges
+## Run locally
 
 ### Prerequisites
 
-| Tool | Minimum version | Check |
-|---|---|---|
-| Node.js | 18 | `node --version` |
-| npm | 9 | `npm --version` |
+| Tool | Minimum version |
+|---|---|
+| Node.js | 18 |
+| npm | 9 |
 
-No other global tools are needed. The project has no backend, no database, and no environment variables.
-
-### Steps
+The project has no backend, database, or environment variables.
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/mtzanida/Donna.git
 cd Donna
-
-# 2. Install dependencies (takes ~15 seconds on a cold cache)
 npm install
-
-# 3. Start the development server
 npm run dev
 ```
 
-Open **http://localhost:5173/** in your browser.  
-If port 5173 is already in use, Vite will print the actual URL — look for the `Local:` line in the terminal output.
+Open the local URL printed by Vite, usually `http://localhost:5173/`.
 
-> **Cache tip:** if the browser shows a white screen or the old green theme, do a hard reload:  
-> **Mac** `Cmd + Shift + R` · **Windows/Linux** `Ctrl + Shift + R`  
-> Or open the URL in a private/incognito window.
-
-### Other useful commands
+To create a production build or preview it locally:
 
 ```bash
-# Production build (output goes to dist/)
 npm run build
-
-# Preview the production build locally
 npm run preview
 ```
 
-`npm run build` must complete with no errors. The output is a fully self-contained static site — no server required to host it.
-
-### What to look at first
-
-1. The page background tiles the Halloween pattern across the dark screen.
-2. Switch language with the **ΕΛ** button in the top bar — everything updates including date formats.
-3. Add a new appointment with the **+** button — the form has a single paid checkbox, no receipt field.
-4. Mark an appointment paid — the badge chip updates from amber "Pending" to green "Paid".
-5. Open the **Expenses** tab and add a recurring expense — it counts toward the monthly balance on the **Home** and **Stats** tabs.
-6. Check the **Stats** tab for the pre-tax balance note at the bottom.
-7. Reload the page — all records persist exactly as you left them.
-
----
+The build output is a static site in `dist/`.
 
 ## Project structure
 
 ```
 src/
-  App.jsx           All components, state, i18n strings, and financial logic
-  main.jsx          React entry point; service worker registration (prod only)
-  styles.css        All styles — Haunted Desk palette + Halloween background
+  App.jsx           App state, views, language strings, and financial logic
+  main.jsx          React entry point and production service-worker registration
+  styles.css        Responsive styling and Haunted Desk visual theme
 public/
-  halloween-bg.png  Tiled ghost/bat/pumpkin/moon pattern (the Halloween background)
+  halloween-bg.png  Tiled Halloween background
   donna.svg         App icon
-  sw.js             App-shell service worker (registered in production builds only)
+  sw.js             App-shell service worker
   manifest.webmanifest
 backgrounds/
-  image.png         Original background source file
+  image.png         Background source asset
 docs/
-  product-overview.md               Product vision and MVP scope
-  product-swot-and-functionality-flows.md  Market analysis and user flows
-  kiro-usage.md                     Full log of all Kiro sessions
-  images/                           UI mockups (SVG) used as design reference
+  kiro-contest-submission.md  Kiro usage write-up for the contest
+  kiro-usage.md               Kiro session record
+  images/           UI mockups used as design references
 .kiro/
-  steering/
-    project.md      MVP scope, stack constraints, working rules
-    architecture.md Source layout, localStorage schema, calculation rules
-  specs/
-    haunted-desk/
-      requirements.md  20 acceptance criteria for the Halloween theme
-      design.md        Palette, component decisions, what must not change
-      tasks.md         12 implementation tasks (all completed)
-vite.config.js      Vite + React plugin configuration
+  hooks/            Build checks and development guardrails
+  steering/         Project and architecture notes
+  specs/haunted-desk/
+                    Requirements, design notes, and implementation tasks
+vite.config.js      Vite + React configuration
 ```
-
----
 
 ## Stack
 
@@ -179,15 +133,12 @@ vite.config.js      Vite + React plugin configuration
 |---|---|
 | Framework | React 18 |
 | Build tool | Vite 6 |
-| Icons | lucide-react 0.468 |
-| Styles | Plain CSS, no framework |
+| Icons | lucide-react |
+| Styles | Plain CSS |
 | Storage | Browser `localStorage` |
-| Backend | None |
-| Auth | None |
+| Backend / authentication | None |
 | License | MIT |
-
----
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [`LICENSE`](LICENSE).
